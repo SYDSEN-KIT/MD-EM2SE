@@ -490,8 +490,12 @@ A. Khodadadi and S. Lazarova-Molnar.
 
 ## 12. License
 
-GNU General Public License v3.0 (see `LICENSE`), the same license as MDPySPN,
-which is bundled in `components/`. The KIT and SYDSEN logos in `assets/` and
-the figures from the paper in `docs/` are not covered by this license. The
-values derived from HIPE in `paper/data/hipe/` are licensed CC BY 4.0, like
-the HIPE data set.
+The code is licensed under the GNU General Public License v3.0 (see
+`LICENSE`), the same license as MDPySPN, which is bundled in `components/`.
+
+Not covered by this license:
+
+- the KIT and SYDSEN logos in `assets/`;
+- the figures from the paper in `docs/`;
+- the values in `paper/data/hipe/`, which are derived from the HIPE data set
+  and keep its license, CC BY 4.0.
