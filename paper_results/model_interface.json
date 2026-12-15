@@ -1,0 +1,1480 @@
+{
+  "model_type": "MDPNML",
+  "dimensions": [
+    {
+      "name": "time"
+    },
+    {
+      "name": "Energy"
+    },
+    {
+      "name": "Waste"
+    }
+  ],
+  "dimension_tracked_places": [
+    {
+      "name": "Soldering oven switched off",
+      "source_type": "place",
+      "dimension_tracked": "Energy",
+      "initial_tokens": 1
+    },
+    {
+      "name": "Soldering oven hot and idle",
+      "source_type": "place",
+      "dimension_tracked": "Energy",
+      "initial_tokens": 0
+    }
+  ],
+  "dimension_impact_parameters": [
+    {
+      "name": "Shift ends_Energy_rate",
+      "source_type": "transition",
+      "source": "Shift ends",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "impact_value": 0.54
+    },
+    {
+      "name": "Heat oven for waiting boards_Energy_rate",
+      "source_type": "transition",
+      "source": "Heat oven for waiting boards",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "impact_value": 0.0
+    },
+    {
+      "name": "Oven heat-up_Energy_rate",
+      "source_type": "transition",
+      "source": "Oven heat-up",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "impact_value": 7.71
+    },
+    {
+      "name": "Start soldering_Energy_rate",
+      "source_type": "transition",
+      "source": "Start soldering",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "impact_value": 1.05
+    },
+    {
+      "name": "Reflow soldering_Energy_rate",
+      "source_type": "transition",
+      "source": "Reflow soldering",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "impact_value": 1.05
+    },
+    {
+      "name": "Switch off oven after idle time_Energy_rate",
+      "source_type": "transition",
+      "source": "Switch off oven after idle time",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "impact_value": 1.05
+    },
+    {
+      "name": "Switch off oven outside soldering window_Energy_rate",
+      "source_type": "transition",
+      "source": "Switch off oven outside soldering window",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "impact_value": 1.05
+    },
+    {
+      "name": "Scrap defective boards_Waste_fixed",
+      "source_type": "transition",
+      "source": "Scrap defective boards",
+      "dimension": "Waste",
+      "impact_type": "fixed",
+      "impact_value": 1.0
+    },
+    {
+      "name": "Manual rework_Energy_rate",
+      "source_type": "transition",
+      "source": "Manual rework",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "impact_value": 0.1
+    }
+  ],
+  "candidate_kpis": [
+    {
+      "name": "total_Energy",
+      "source_type": "dimension",
+      "source": "Energy",
+      "suggested_aggregation": "dimension_total",
+      "suggested_direction": "minimize",
+      "reason": "MDPNML declares 'Energy' as a simulation dimension."
+    },
+    {
+      "name": "total_Waste",
+      "source_type": "dimension",
+      "source": "Waste",
+      "suggested_aggregation": "dimension_total",
+      "suggested_direction": "minimize",
+      "reason": "MDPNML declares 'Waste' as a simulation dimension."
+    },
+    {
+      "name": "average_tokens_in_Job waiting for screen printing",
+      "source_type": "place",
+      "source": "Job waiting for screen printing",
+      "suggested_aggregation": "time_average_marking",
+      "suggested_direction": "minimize",
+      "reason": "Place name suggests a queue, buffer, WIP, backlog, or inventory state."
+    },
+    {
+      "name": "average_tokens_in_Job waiting for pick-and-place",
+      "source_type": "place",
+      "source": "Job waiting for pick-and-place",
+      "suggested_aggregation": "time_average_marking",
+      "suggested_direction": "minimize",
+      "reason": "Place name suggests a queue, buffer, WIP, backlog, or inventory state."
+    },
+    {
+      "name": "average_tokens_in_Boards waiting for soldering",
+      "source_type": "place",
+      "source": "Boards waiting for soldering",
+      "suggested_aggregation": "time_average_marking",
+      "suggested_direction": "minimize",
+      "reason": "Place name suggests a queue, buffer, WIP, backlog, or inventory state."
+    },
+    {
+      "name": "average_tokens_in_Boards waiting for inspection",
+      "source_type": "place",
+      "source": "Boards waiting for inspection",
+      "suggested_aggregation": "time_average_marking",
+      "suggested_direction": "minimize",
+      "reason": "Place name suggests a queue, buffer, WIP, backlog, or inventory state."
+    },
+    {
+      "name": "time_in_Inspection worker available",
+      "source_type": "place",
+      "source": "Inspection worker available",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests an idle or available resource state."
+    },
+    {
+      "name": "time_in_Boards in inspection",
+      "source_type": "place",
+      "source": "Boards in inspection",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests a processing, busy, inspection, repair, or production state."
+    },
+    {
+      "name": "time_in_Inspection decision point",
+      "source_type": "place",
+      "source": "Inspection decision point",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests a processing, busy, inspection, repair, or production state."
+    },
+    {
+      "name": "average_tokens_in_Boards waiting for rework",
+      "source_type": "place",
+      "source": "Boards waiting for rework",
+      "suggested_aggregation": "time_average_marking",
+      "suggested_direction": "minimize",
+      "reason": "Place name suggests a queue, buffer, WIP, backlog, or inventory state."
+    },
+    {
+      "name": "time_in_Rework station free",
+      "source_type": "place",
+      "source": "Rework station free",
+      "suggested_aggregation": "time_in_state",
+      "suggested_direction": "context-dependent",
+      "reason": "Place name suggests an idle or available resource state."
+    },
+    {
+      "name": "final_tokens_in_Completed jobs",
+      "source_type": "place",
+      "source": "Completed jobs",
+      "suggested_aggregation": "final_marking",
+      "suggested_direction": "maximize",
+      "reason": "Place name suggests completed or finished output."
+    },
+    {
+      "name": "final_tokens_in_Scrapped jobs",
+      "source_type": "place",
+      "source": "Scrapped jobs",
+      "suggested_aggregation": "final_marking",
+      "suggested_direction": "minimize",
+      "reason": "Place name suggests scrap, waste, rejected, or defective output."
+    },
+    {
+      "name": "count_Shift ends",
+      "source_type": "transition",
+      "source": "Shift ends",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "maximize",
+      "reason": "Transition name suggests completed output or throughput."
+    },
+    {
+      "name": "count_Job arrival",
+      "source_type": "transition",
+      "source": "Job arrival",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "context-dependent",
+      "reason": "Transition name suggests arrivals or demand entering the system."
+    },
+    {
+      "name": "count_Pass inspection",
+      "source_type": "transition",
+      "source": "Pass inspection",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "maximize",
+      "reason": "Transition name suggests accepted or passed quality output."
+    },
+    {
+      "name": "count_Send boards to rework",
+      "source_type": "transition",
+      "source": "Send boards to rework",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "maximize",
+      "reason": "Transition name suggests completed output or throughput."
+    },
+    {
+      "name": "count_Scrap defective boards",
+      "source_type": "transition",
+      "source": "Scrap defective boards",
+      "suggested_aggregation": "event_count",
+      "suggested_direction": "minimize",
+      "reason": "Transition name suggests failed quality, rejection, defect, or scrap."
+    },
+    {
+      "name": "mean_lead_time",
+      "source_type": "structure",
+      "source": "entity flow",
+      "suggested_aggregation": "flow_time",
+      "suggested_direction": "minimize",
+      "wip_weights": {
+        "Job waiting for screen printing": 1.0,
+        "Job in screen printing": 1.0,
+        "Job waiting for pick-and-place": 1.0,
+        "Job in pick-and-place": 1.0,
+        "Boards waiting for soldering": 1.0,
+        "Boards in soldering oven": 1.0,
+        "Boards waiting for inspection": 1.0,
+        "Boards in inspection": 1.0,
+        "Inspection decision point": 1.0,
+        "Boards waiting for rework": 1.0,
+        "Boards in manual rework": 1.0
+      },
+      "exit_places": [
+        "Completed jobs",
+        "Scrapped jobs"
+      ],
+      "reason": "Mean time an entity spends between its source transition and a sink place (Little's law over the structurally derived entity count)."
+    },
+    {
+      "name": "Energy_per_Completed jobs",
+      "source_type": "dimension",
+      "source": "Energy",
+      "suggested_aggregation": "dimension_per_output",
+      "suggested_direction": "minimize",
+      "per_output": "Completed jobs",
+      "reason": "'Energy' intensity per unit in output place 'Completed jobs': separates efficiency from volume when candidates produce different amounts."
+    },
+    {
+      "name": "Waste_per_Completed jobs",
+      "source_type": "dimension",
+      "source": "Waste",
+      "suggested_aggregation": "dimension_per_output",
+      "suggested_direction": "minimize",
+      "per_output": "Completed jobs",
+      "reason": "'Waste' intensity per unit in output place 'Completed jobs': separates efficiency from volume when candidates produce different amounts."
+    }
+  ],
+  "candidate_decision_variables": [
+    {
+      "name": "Inspection worker available_capacity",
+      "source_type": "place",
+      "source": "Inspection worker available",
+      "variable_type": "integer",
+      "current_value": 1,
+      "suggested_values": [
+        1,
+        2
+      ],
+      "reason": "Place name suggests a configurable resource capacity."
+    },
+    {
+      "name": "Rework station free_capacity",
+      "source_type": "place",
+      "source": "Rework station free",
+      "variable_type": "integer",
+      "current_value": 1,
+      "suggested_values": [
+        1,
+        2
+      ],
+      "reason": "Place name suggests a configurable resource capacity."
+    },
+    {
+      "name": "parameter_of_Shift ends",
+      "source_type": "transition",
+      "source": "Shift ends",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "det",
+        "a": 9.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Shift starts",
+      "source_type": "transition",
+      "source": "Shift starts",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "det",
+        "a": 15.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Open first soldering window",
+      "source_type": "transition",
+      "source": "Open first soldering window",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Close first soldering window",
+      "source_type": "transition",
+      "source": "Close first soldering window",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "det",
+        "a": 11.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Open second soldering window",
+      "source_type": "transition",
+      "source": "Open second soldering window",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Close second soldering window",
+      "source_type": "transition",
+      "source": "Close second soldering window",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Start next soldering day",
+      "source_type": "transition",
+      "source": "Start next soldering day",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "det",
+        "a": 12.997,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Job arrival",
+      "source_type": "transition",
+      "source": "Job arrival",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 4.5,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Screen printing",
+      "source_type": "transition",
+      "source": "Screen printing",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "triang",
+        "a": 0.1,
+        "b": 0.4,
+        "c": 0.8
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Pick-and-place",
+      "source_type": "transition",
+      "source": "Pick-and-place",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "triang",
+        "a": 0.5,
+        "b": 1.0,
+        "c": 2.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Oven heat-up",
+      "source_type": "transition",
+      "source": "Oven heat-up",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "det",
+        "a": 0.166667,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Reflow soldering",
+      "source_type": "transition",
+      "source": "Reflow soldering",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "triang",
+        "a": 0.2,
+        "b": 0.4,
+        "c": 0.8
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Switch off oven after idle time",
+      "source_type": "transition",
+      "source": "Switch off oven after idle time",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "det",
+        "a": 1000000000.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Oven switch-off",
+      "source_type": "transition",
+      "source": "Oven switch-off",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Inspection",
+      "source_type": "transition",
+      "source": "Inspection",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "triang",
+        "a": 0.1,
+        "b": 0.2,
+        "c": 0.4
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    },
+    {
+      "name": "parameter_of_Manual rework",
+      "source_type": "transition",
+      "source": "Manual rework",
+      "variable_type": "stochastic_parameter",
+      "current_distribution": {
+        "type": "triang",
+        "a": 0.2,
+        "b": 0.5,
+        "c": 1.0
+      },
+      "reason": "Timed transition has a stochastic distribution that can be varied in scenario experiments."
+    }
+  ],
+  "candidate_resources": [
+    {
+      "name": "Inspection worker available",
+      "source_type": "place",
+      "initial_capacity": 1
+    },
+    {
+      "name": "Rework station free",
+      "source_type": "place",
+      "initial_capacity": 1
+    }
+  ],
+  "candidate_states": [
+    {
+      "name": "Shift active",
+      "source_type": "place",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Shift over",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Before first soldering window",
+      "source_type": "place",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "First soldering window open",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Between soldering windows",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Second soldering window open",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "After soldering windows",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Job waiting for screen printing",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "name": "Screen printer free",
+      "source_type": "place",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Job in screen printing",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Job waiting for pick-and-place",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "name": "Pick-and-place unit free",
+      "source_type": "place",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Job in pick-and-place",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Boards waiting for soldering",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "name": "Soldering oven switched off",
+      "source_type": "place",
+      "initial_tokens": 1,
+      "dimension_tracked": "Energy",
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Soldering oven heating up",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Soldering oven hot and idle",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": "Energy",
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Soldering oven switching off",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Boards in soldering oven",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Boards waiting for inspection",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "name": "Inspection worker available",
+      "source_type": "place",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_resource"
+    },
+    {
+      "name": "Boards in inspection",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "name": "Inspection decision point",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "name": "Boards waiting for rework",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "name": "Rework station free",
+      "source_type": "place",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_resource"
+    },
+    {
+      "name": "Boards in manual rework",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Completed jobs",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_output_kpi"
+    },
+    {
+      "name": "Scrapped jobs",
+      "source_type": "place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "inferred_role": "candidate_quality_kpi"
+    }
+  ],
+  "candidate_events": [
+    {
+      "name": "Shift ends",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 0.54
+        }
+      ],
+      "inferred_role": "candidate_completion_transition"
+    },
+    {
+      "name": "Shift starts",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "name": "Open first soldering window",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Close first soldering window",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Open second soldering window",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Close second soldering window",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Start next soldering day",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "name": "Job arrival",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "candidate_arrival_transition"
+    },
+    {
+      "name": "Start screen printing",
+      "source_type": "transition",
+      "transition_type": "I",
+      "impacted_dimensions": [],
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "name": "Screen printing",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Start pick-and-place",
+      "source_type": "transition",
+      "transition_type": "I",
+      "impacted_dimensions": [],
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "name": "Pick-and-place",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Heat oven for waiting boards",
+      "source_type": "transition",
+      "transition_type": "I",
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 0.0
+        }
+      ],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Oven heat-up",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 7.71
+        }
+      ],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Start soldering",
+      "source_type": "transition",
+      "transition_type": "I",
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 1.05
+        }
+      ],
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "name": "Reflow soldering",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 1.05
+        }
+      ],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Switch off oven after idle time",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 1.05
+        }
+      ],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Switch off oven outside soldering window",
+      "source_type": "transition",
+      "transition_type": "I",
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 1.05
+        }
+      ],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Oven switch-off",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "unknown"
+    },
+    {
+      "name": "Start inspection",
+      "source_type": "transition",
+      "transition_type": "I",
+      "impacted_dimensions": [],
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "name": "Inspection",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [],
+      "inferred_role": "candidate_process_transition"
+    },
+    {
+      "name": "Pass inspection",
+      "source_type": "transition",
+      "transition_type": "I",
+      "impacted_dimensions": [],
+      "inferred_role": "candidate_quality_pass_transition"
+    },
+    {
+      "name": "Send boards to rework",
+      "source_type": "transition",
+      "transition_type": "I",
+      "impacted_dimensions": [],
+      "inferred_role": "candidate_completion_transition"
+    },
+    {
+      "name": "Scrap defective boards",
+      "source_type": "transition",
+      "transition_type": "I",
+      "impacted_dimensions": [
+        {
+          "name": "Waste",
+          "impact_type": "fixed",
+          "impact_value": 1.0
+        }
+      ],
+      "inferred_role": "candidate_quality_fail_transition"
+    },
+    {
+      "name": "Start manual rework",
+      "source_type": "transition",
+      "transition_type": "I",
+      "impacted_dimensions": [],
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "name": "Manual rework",
+      "source_type": "transition",
+      "transition_type": "T",
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 0.1
+        }
+      ],
+      "inferred_role": "unknown"
+    }
+  ],
+  "stochastic_parameters": [
+    {
+      "name": "Shift ends",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 9.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Shift starts",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 15.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Open first soldering window",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Close first soldering window",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 11.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Open second soldering window",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Close second soldering window",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Start next soldering day",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 12.997,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Job arrival",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 4.5,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Screen printing",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.1,
+        "b": 0.4,
+        "c": 0.8
+      }
+    },
+    {
+      "name": "Pick-and-place",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.5,
+        "b": 1.0,
+        "c": 2.0
+      }
+    },
+    {
+      "name": "Oven heat-up",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 0.166667,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Reflow soldering",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.2,
+        "b": 0.4,
+        "c": 0.8
+      }
+    },
+    {
+      "name": "Switch off oven after idle time",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 1000000000.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Oven switch-off",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "name": "Inspection",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.1,
+        "b": 0.2,
+        "c": 0.4
+      }
+    },
+    {
+      "name": "Manual rework",
+      "source_type": "transition",
+      "transition_type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.2,
+        "b": 0.5,
+        "c": 1.0
+      }
+    }
+  ],
+  "warnings": [],
+  "bindable_parameters": [
+    {
+      "id": "delay: Shift ends",
+      "kind": "distribution",
+      "target": "Shift ends",
+      "current": {
+        "type": "det",
+        "a": 9.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "impact: Shift ends -> Energy (rate)",
+      "kind": "dimension_impact",
+      "target": "Shift ends",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "current": 0.54
+    },
+    {
+      "id": "delay: Shift starts",
+      "kind": "distribution",
+      "target": "Shift starts",
+      "current": {
+        "type": "det",
+        "a": 15.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "delay: Open first soldering window",
+      "kind": "distribution",
+      "target": "Open first soldering window",
+      "current": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "delay: Close first soldering window",
+      "kind": "distribution",
+      "target": "Close first soldering window",
+      "current": {
+        "type": "det",
+        "a": 11.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "delay: Open second soldering window",
+      "kind": "distribution",
+      "target": "Open second soldering window",
+      "current": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "delay: Close second soldering window",
+      "kind": "distribution",
+      "target": "Close second soldering window",
+      "current": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "delay: Start next soldering day",
+      "kind": "distribution",
+      "target": "Start next soldering day",
+      "current": {
+        "type": "det",
+        "a": 12.997,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "delay: Job arrival",
+      "kind": "distribution",
+      "target": "Job arrival",
+      "current": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 4.5,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "delay: Screen printing",
+      "kind": "distribution",
+      "target": "Screen printing",
+      "current": {
+        "type": "triang",
+        "a": 0.1,
+        "b": 0.4,
+        "c": 0.8
+      }
+    },
+    {
+      "id": "delay: Pick-and-place",
+      "kind": "distribution",
+      "target": "Pick-and-place",
+      "current": {
+        "type": "triang",
+        "a": 0.5,
+        "b": 1.0,
+        "c": 2.0
+      }
+    },
+    {
+      "id": "impact: Heat oven for waiting boards -> Energy (rate)",
+      "kind": "dimension_impact",
+      "target": "Heat oven for waiting boards",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "current": 0.0
+    },
+    {
+      "id": "delay: Oven heat-up",
+      "kind": "distribution",
+      "target": "Oven heat-up",
+      "current": {
+        "type": "det",
+        "a": 0.166667,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "impact: Oven heat-up -> Energy (rate)",
+      "kind": "dimension_impact",
+      "target": "Oven heat-up",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "current": 7.71
+    },
+    {
+      "id": "impact: Start soldering -> Energy (rate)",
+      "kind": "dimension_impact",
+      "target": "Start soldering",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "current": 1.05
+    },
+    {
+      "id": "delay: Reflow soldering",
+      "kind": "distribution",
+      "target": "Reflow soldering",
+      "current": {
+        "type": "triang",
+        "a": 0.2,
+        "b": 0.4,
+        "c": 0.8
+      }
+    },
+    {
+      "id": "impact: Reflow soldering -> Energy (rate)",
+      "kind": "dimension_impact",
+      "target": "Reflow soldering",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "current": 1.05
+    },
+    {
+      "id": "delay: Switch off oven after idle time",
+      "kind": "distribution",
+      "target": "Switch off oven after idle time",
+      "current": {
+        "type": "det",
+        "a": 1000000000.0,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "impact: Switch off oven after idle time -> Energy (rate)",
+      "kind": "dimension_impact",
+      "target": "Switch off oven after idle time",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "current": 1.05
+    },
+    {
+      "id": "impact: Switch off oven outside soldering window -> Energy (rate)",
+      "kind": "dimension_impact",
+      "target": "Switch off oven outside soldering window",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "current": 1.05
+    },
+    {
+      "id": "delay: Oven switch-off",
+      "kind": "distribution",
+      "target": "Oven switch-off",
+      "current": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      }
+    },
+    {
+      "id": "delay: Inspection",
+      "kind": "distribution",
+      "target": "Inspection",
+      "current": {
+        "type": "triang",
+        "a": 0.1,
+        "b": 0.2,
+        "c": 0.4
+      }
+    },
+    {
+      "id": "impact: Scrap defective boards -> Waste (fixed)",
+      "kind": "dimension_impact",
+      "target": "Scrap defective boards",
+      "dimension": "Waste",
+      "impact_type": "fixed",
+      "current": 1.0
+    },
+    {
+      "id": "delay: Manual rework",
+      "kind": "distribution",
+      "target": "Manual rework",
+      "current": {
+        "type": "triang",
+        "a": 0.2,
+        "b": 0.5,
+        "c": 1.0
+      }
+    },
+    {
+      "id": "impact: Manual rework -> Energy (rate)",
+      "kind": "dimension_impact",
+      "target": "Manual rework",
+      "dimension": "Energy",
+      "impact_type": "rate",
+      "current": 0.1
+    },
+    {
+      "id": "routing weight: Heat oven for waiting boards",
+      "kind": "weight",
+      "target": "Heat oven for waiting boards",
+      "current": 1.0
+    },
+    {
+      "id": "routing weight: Start soldering",
+      "kind": "weight",
+      "target": "Start soldering",
+      "current": 1.0
+    },
+    {
+      "id": "routing weight: Switch off oven outside soldering window",
+      "kind": "weight",
+      "target": "Switch off oven outside soldering window",
+      "current": 1.0
+    },
+    {
+      "id": "routing weight: Pass inspection",
+      "kind": "weight",
+      "target": "Pass inspection",
+      "current": 94.0
+    },
+    {
+      "id": "routing weight: Send boards to rework",
+      "kind": "weight",
+      "target": "Send boards to rework",
+      "current": 5.0
+    },
+    {
+      "id": "routing weight: Scrap defective boards",
+      "kind": "weight",
+      "target": "Scrap defective boards",
+      "current": 1.0
+    },
+    {
+      "id": "tokens: Shift active",
+      "kind": "initial_marking",
+      "target": "Shift active",
+      "current": 1
+    },
+    {
+      "id": "tokens: Before first soldering window",
+      "kind": "initial_marking",
+      "target": "Before first soldering window",
+      "current": 1
+    },
+    {
+      "id": "tokens: Screen printer free",
+      "kind": "initial_marking",
+      "target": "Screen printer free",
+      "current": 1
+    },
+    {
+      "id": "tokens: Pick-and-place unit free",
+      "kind": "initial_marking",
+      "target": "Pick-and-place unit free",
+      "current": 1
+    },
+    {
+      "id": "tokens: Soldering oven switched off",
+      "kind": "initial_marking",
+      "target": "Soldering oven switched off",
+      "current": 1
+    },
+    {
+      "id": "tokens: Inspection worker available",
+      "kind": "initial_marking",
+      "target": "Inspection worker available",
+      "current": 1
+    },
+    {
+      "id": "tokens: Rework station free",
+      "kind": "initial_marking",
+      "target": "Rework station free",
+      "current": 1
+    }
+  ]
+}

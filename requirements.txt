@@ -1,0 +1,9 @@
+# Versions used to produce the results in paper/ (Python 3.11).
+numpy==1.26.4
+pandas==2.3.1
+scipy==1.10.1
+matplotlib==3.10.3
+graphviz==0.20.3            # also needs the Graphviz system package (e.g. apt-get install graphviz)
+pymupdf==1.28.0             # model figure only (paper/scripts/figures)
+streamlit==1.53.1           # web app only
+pytest==9.1.1               # tests only

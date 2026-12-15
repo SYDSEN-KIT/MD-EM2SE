@@ -1,0 +1,19 @@
+variable,option,parameter,value
+Soldering schedule,Heat on demand (07:00-18:00),delay: Open first soldering window,0.001
+Soldering schedule,Heat on demand (07:00-18:00),delay: Close first soldering window,11.0
+Soldering schedule,Heat on demand (07:00-18:00),delay: Open second soldering window,0.001
+Soldering schedule,Heat on demand (07:00-18:00),delay: Close second soldering window,0.001
+Soldering schedule,Heat on demand (07:00-18:00),delay: Start next soldering day,12.997
+Soldering schedule,"Two soldering windows (11:00, 15:30)",delay: Open first soldering window,4.0
+Soldering schedule,"Two soldering windows (11:00, 15:30)",delay: Close first soldering window,1.5
+Soldering schedule,"Two soldering windows (11:00, 15:30)",delay: Open second soldering window,3.0
+Soldering schedule,"Two soldering windows (11:00, 15:30)",delay: Close second soldering window,2.5
+Soldering schedule,"Two soldering windows (11:00, 15:30)",delay: Start next soldering day,13.0
+Soldering schedule,One soldering window (15:00),delay: Open first soldering window,8.0
+Soldering schedule,One soldering window (15:00),delay: Close first soldering window,3.0
+Soldering schedule,One soldering window (15:00),delay: Open second soldering window,0.001
+Soldering schedule,One soldering window (15:00),delay: Close second soldering window,0.001
+Soldering schedule,One soldering window (15:00),delay: Start next soldering day,12.998
+Oven switch-off,Off at end of window,delay: Switch off oven after idle time,1000000000.0
+Oven switch-off,Off after 1 h idle,delay: Switch off oven after idle time,1.0
+Oven switch-off,Off after 15 min idle,delay: Switch off oven after idle time,0.25

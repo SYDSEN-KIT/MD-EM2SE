@@ -1,0 +1,35 @@
+{
+ "ScreenPrinter": {
+  "production_days": 38,
+  "hours_on_per_production_day_median": 5.82,
+  "mean_kW_while_on": 0.331,
+  "median_kW_while_on": 0.33,
+  "first_on_hour_median": 9.0,
+  "last_on_hour_median": 15.0
+ },
+ "PickAndPlaceUnit": {
+  "production_days": 26,
+  "hours_on_per_production_day_median": 6.98,
+  "mean_kW_while_on": 0.192,
+  "median_kW_while_on": 0.21,
+  "first_on_hour_median": 7.5,
+  "last_on_hour_median": 14.0
+ },
+ "SolderingOven": {
+  "production_days": 36,
+  "hours_on_per_production_day_median": 2.79,
+  "mean_kW_while_on": 1.628,
+  "median_kW_while_on": 1.238,
+  "first_on_hour_median": 9.0,
+  "last_on_hour_median": 16.0
+ },
+ "SolderingOven_sessions": {
+  "sessions": 60,
+  "production_days": 36,
+  "hours_on_per_production_day": 3.18,
+  "sessions_per_production_day": 1.67,
+  "holding_kW_median": 1.43,
+  "heatup_min_median": 8.5,
+  "heatup_kWh_median": 0.87
+ }
+}

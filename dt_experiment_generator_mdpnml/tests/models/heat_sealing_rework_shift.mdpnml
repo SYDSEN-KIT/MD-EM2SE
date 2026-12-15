@@ -1,0 +1,641 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="paper_demo_heat_sealing_rework_v3_hipe_shift" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Paper demo: heat-sealing line with inspection, rework and an energy-saving mode</text>
+    </name>
+    <page id="page0">
+      <dimensions>
+        <dimension name="time" />
+        <dimension name="Energy" />
+        <dimension name="Co2" />
+        <dimension name="Waste" />
+      </dimensions>
+      <place id="p_sealer_available" dimensionTracked="Energy">
+        <name>
+          <text>Heat sealer machine available</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_inspector_available">
+        <name>
+          <text>Inspection worker available</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_order_queue">
+        <name>
+          <text>New customer order queue</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_in_sealing">
+        <name>
+          <text>Batch in heat sealing</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_waiting_inspection">
+        <name>
+          <text>Sealed batch waiting for inspection</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_in_inspection">
+        <name>
+          <text>Batch in quality inspection</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_inspection_decision">
+        <name>
+          <text>Inspection decision point</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_completed_ready">
+        <name>
+          <text>Accepted batch ready for release</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_rework_queue">
+        <name>
+          <text>Defective batch rework queue</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_in_rework">
+        <name>
+          <text>Batch in rework sealing</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_completed_orders">
+        <name>
+          <text>Completed customer orders</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_scrapped_batches">
+        <name>
+          <text>Scrapped defective batches</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_sealer_saving" dimensionTracked="Energy">
+        <name>
+          <text>Heat sealer in energy-saving mode</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_sealer_heating">
+        <name>
+          <text>Heat sealer heating up</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_shift_on">
+        <name>
+          <text>Shift active</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_shift_off">
+        <name>
+          <text>Shift over</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <transition id="t_arrival" type="T">
+        <name>
+          <text>Customer order arrival</text>
+        </name>
+        <distribution>
+          <type>expon</type>
+          <parameters>
+            <a>0.0</a>
+            <b>4.8</b>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_start_sealing" type="I">
+        <name>
+          <text>Start heat sealing</text>
+        </name>
+        <weight>1.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>1.05</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_heat_sealing" type="T">
+        <name>
+          <text>Heat sealing operation</text>
+        </name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.4</a>
+            <b>2.0</b>
+            <c>3.0</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>4.5</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_start_inspection" type="I">
+        <name>
+          <text>Start quality inspection</text>
+        </name>
+        <weight>1.0</weight>
+      </transition>
+      <transition id="t_quality_inspection" type="T">
+        <name>
+          <text>Quality inspection</text>
+        </name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.5</a>
+            <b>0.3</b>
+            <c>0.6</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.35</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_pass_quality" type="I">
+        <name>
+          <text>Pass quality check</text>
+        </name>
+        <weight>88.0</weight>
+      </transition>
+      <transition id="t_send_rework" type="I">
+        <name>
+          <text>Send batch to rework</text>
+        </name>
+        <weight>9.0</weight>
+      </transition>
+      <transition id="t_scrap_batch" type="I">
+        <name>
+          <text>Scrap defective batch</text>
+        </name>
+        <weight>3.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Waste">
+            <impactType>fixed</impactType>
+            <impactValue>1.0</impactValue>
+          </impactedDimension>
+          <impactedDimension name="Co2">
+            <impactType>fixed</impactType>
+            <impactValue>0.35</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_release_order" type="I">
+        <name>
+          <text>Release completed order</text>
+        </name>
+        <weight>1.0</weight>
+      </transition>
+      <transition id="t_start_rework" type="I">
+        <name>
+          <text>Start rework sealing</text>
+        </name>
+        <weight>1.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>1.05</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_rework_sealing" type="T">
+        <name>
+          <text>Rework sealing operation</text>
+        </name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.5</a>
+            <b>1.2</b>
+            <c>2.0</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>5.2</impactValue>
+          </impactedDimension>
+          <impactedDimension name="Waste">
+            <impactType>fixed</impactType>
+            <impactValue>0.05</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_to_saving" type="T">
+        <name>
+          <text>Switch to energy-saving mode</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>1e+09</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>1.05</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_wake_order" type="I">
+        <name>
+          <text>Wake sealer for new order</text>
+        </name>
+        <weight>1</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_wake_rework" type="I">
+        <name>
+          <text>Wake sealer for rework</text>
+        </name>
+        <weight>1</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_heat_up" type="T">
+        <name>
+          <text>Heat-up</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>0.166667</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>5.52</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_shift_end" type="T">
+        <name>
+          <text>Shift ends</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>9</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_shift_start" type="T">
+        <name>
+          <text>Shift starts</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>15</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_shift_switch_off" type="I">
+        <name>
+          <text>Switch off at end of shift</text>
+        </name>
+        <weight>1</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>1.05</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <arc id="a1" source="t_arrival" target="p_order_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="p_order_queue" target="t_start_sealing" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="p_sealer_available" target="t_start_sealing" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="t_start_sealing" target="p_in_sealing" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="p_in_sealing" target="t_heat_sealing" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="t_heat_sealing" target="p_waiting_inspection" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a7" source="t_heat_sealing" target="p_sealer_available" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a8" source="p_waiting_inspection" target="t_start_inspection" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a9" source="p_inspector_available" target="t_start_inspection" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a10" source="t_start_inspection" target="p_in_inspection" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a11" source="p_in_inspection" target="t_quality_inspection" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a12" source="t_quality_inspection" target="p_inspection_decision" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a13" source="t_quality_inspection" target="p_inspector_available" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a14" source="p_inspection_decision" target="t_pass_quality" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a15" source="t_pass_quality" target="p_completed_ready" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a16" source="p_inspection_decision" target="t_send_rework" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a17" source="t_send_rework" target="p_rework_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a18" source="p_inspection_decision" target="t_scrap_batch" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a19" source="t_scrap_batch" target="p_scrapped_batches" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a20" source="p_completed_ready" target="t_release_order" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a21" source="t_release_order" target="p_completed_orders" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a22" source="p_rework_queue" target="t_start_rework" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a23" source="p_sealer_available" target="t_start_rework" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a24" source="t_start_rework" target="p_in_rework" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a25" source="p_in_rework" target="t_rework_sealing" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a26" source="t_rework_sealing" target="p_waiting_inspection" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a27" source="t_rework_sealing" target="p_sealer_available" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_1" source="p_sealer_available" target="t_to_saving" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_2" source="t_to_saving" target="p_sealer_saving" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_3" source="p_sealer_saving" target="t_wake_order" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_4" source="p_order_queue" target="t_wake_order" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_5" source="t_wake_order" target="p_sealer_heating" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_6" source="t_wake_order" target="p_order_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_7" source="p_sealer_saving" target="t_wake_rework" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_8" source="p_rework_queue" target="t_wake_rework" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_9" source="t_wake_rework" target="p_sealer_heating" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_10" source="t_wake_rework" target="p_rework_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_11" source="p_sealer_heating" target="t_heat_up" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_saving_12" source="t_heat_up" target="p_sealer_available" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_1" source="p_shift_on" target="t_shift_end" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_2" source="t_shift_end" target="p_shift_off" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_3" source="p_shift_off" target="t_shift_start" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_4" source="t_shift_start" target="p_shift_on" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_5" source="p_shift_on" target="t_arrival" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_6" source="t_arrival" target="p_shift_on" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_7" source="p_sealer_available" target="t_shift_switch_off" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_8" source="p_shift_off" target="t_shift_switch_off" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_9" source="t_shift_switch_off" target="p_shift_off" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_10" source="t_shift_switch_off" target="p_sealer_saving" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_11" source="p_order_queue" target="t_shift_switch_off" type="inhibitor">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_12" source="p_rework_queue" target="t_shift_switch_off" type="inhibitor">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a_shift_13" source="p_waiting_inspection" target="t_shift_switch_off" type="inhibitor">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

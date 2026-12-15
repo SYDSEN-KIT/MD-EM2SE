@@ -1,0 +1,13 @@
+off 0.5-1 h: n=5, heat-up 6.0 min, 0.55 kWh (mean 0.54)
+off 1-2 h: n=4, heat-up 4.2 min, 0.42 kWh (mean 0.43)
+off 2-6 h: n=14, heat-up 7.9 min, 0.79 kWh (mean 0.73)
+off 6-1000000000.0 h: n=36, heat-up 9.8 min, 1.01 kWh (mean 0.72)
+
+fit on 47 Oct-Nov sessions: E = 1.11 kWh + 1.05 kW x hours (R2 0.832)
+test on 13 Dec sessions: total measured 37.8 kWh, predicted 37.8 kWh (-0.1%), per-session MAPE 8.3%
+
+hold power 1.05 kW, cold heat-up spike 0.92 kWh (median), switch-on cost 1.11 kWh (fit, used in the model)
+break-even idle gap (switch-on cost / hold power): 64 min
+
+production days 36; sessions/day 1.67; on-hours/day median 2.8; kWh/day median 5.2
+same-day gaps between sessions (h): {'count': 24.0, 'mean': 2.58, 'std': 1.84, 'min': 0.52, '25%': 1.29, '50%': 2.29, '75%': 3.31, 'max': 8.71}

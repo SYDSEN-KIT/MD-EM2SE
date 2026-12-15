@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# MDPySPN runtime output (written to the working directory on every run)
+output/
+
+# files written by the tests
+dt_experiment_generator_mdpnml/tests/_output/
+
+# output of the web application and the usage example
+streamlit_output/
+examples/quickstart_output/
+
+# raw HIPE extracts (re-created by paper/scripts/hipe/prepare_hipe.py)
+paper/data/hipe/raw/
+
+# experiment outputs and figures (re-created by the scripts in paper/scripts/)
+paper/results/
+paper/figures/
+
+
+# output of reproduce_paper.py
+runs/

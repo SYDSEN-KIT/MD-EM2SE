@@ -1,0 +1,1083 @@
+{
+  "model_type": "MDPNML",
+  "dimensions": [
+    {
+      "name": "time"
+    },
+    {
+      "name": "Energy"
+    },
+    {
+      "name": "Waste"
+    }
+  ],
+  "places": [
+    {
+      "id": "p_shift_on",
+      "label": "Shift active",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_shift_off",
+      "label": "Shift over",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_win_a",
+      "label": "Before first soldering window",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_win_b",
+      "label": "First soldering window open",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_win_c",
+      "label": "Between soldering windows",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_win_d",
+      "label": "Second soldering window open",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_win_e",
+      "label": "After soldering windows",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_print_queue",
+      "label": "Job waiting for screen printing",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "id": "p_printer_free",
+      "label": "Screen printer free",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_printing",
+      "label": "Job in screen printing",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_pp_queue",
+      "label": "Job waiting for pick-and-place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "id": "p_pp_free",
+      "label": "Pick-and-place unit free",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_placing",
+      "label": "Job in pick-and-place",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_oven_queue",
+      "label": "Boards waiting for soldering",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "id": "p_oven_off",
+      "label": "Soldering oven switched off",
+      "initial_tokens": 1,
+      "dimension_tracked": "Energy",
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_oven_heating",
+      "label": "Soldering oven heating up",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_oven_hot",
+      "label": "Soldering oven hot and idle",
+      "initial_tokens": 0,
+      "dimension_tracked": "Energy",
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_oven_stopping",
+      "label": "Soldering oven switching off",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_soldering",
+      "label": "Boards in soldering oven",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_insp_queue",
+      "label": "Boards waiting for inspection",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "id": "p_inspector_free",
+      "label": "Inspection worker available",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_resource"
+    },
+    {
+      "id": "p_inspecting",
+      "label": "Boards in inspection",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "id": "p_insp_decision",
+      "label": "Inspection decision point",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_process_state"
+    },
+    {
+      "id": "p_rework_queue",
+      "label": "Boards waiting for rework",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_buffer_kpi"
+    },
+    {
+      "id": "p_rework_free",
+      "label": "Rework station free",
+      "initial_tokens": 1,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_resource"
+    },
+    {
+      "id": "p_in_rework",
+      "label": "Boards in manual rework",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "p_completed",
+      "label": "Completed jobs",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_output_kpi"
+    },
+    {
+      "id": "p_scrapped",
+      "label": "Scrapped jobs",
+      "initial_tokens": 0,
+      "dimension_tracked": null,
+      "is_resource": false,
+      "inferred_role": "candidate_quality_kpi"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_shift_end",
+      "name": "Shift ends",
+      "type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 9.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 0.54
+        }
+      ],
+      "guard_function": null,
+      "inferred_role": "candidate_completion_transition"
+    },
+    {
+      "id": "t_shift_start",
+      "name": "Shift starts",
+      "type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 15.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "id": "t_win_open1",
+      "name": "Open first soldering window",
+      "type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_win_close1",
+      "name": "Close first soldering window",
+      "type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 11.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_win_open2",
+      "name": "Open second soldering window",
+      "type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_win_close2",
+      "name": "Close second soldering window",
+      "type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_win_new_day",
+      "name": "Start next soldering day",
+      "type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 12.997,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "id": "t_arrival",
+      "name": "Job arrival",
+      "type": "T",
+      "distribution": {
+        "type": "expon",
+        "a": 0.0,
+        "b": 4.5,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "candidate_arrival_transition"
+    },
+    {
+      "id": "t_start_print",
+      "name": "Start screen printing",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "id": "t_print",
+      "name": "Screen printing",
+      "type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.1,
+        "b": 0.4,
+        "c": 0.8
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_start_pp",
+      "name": "Start pick-and-place",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "id": "t_pp",
+      "name": "Pick-and-place",
+      "type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.5,
+        "b": 1.0,
+        "c": 2.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_wake",
+      "name": "Heat oven for waiting boards",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 0.0
+        }
+      ],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_heat_up",
+      "name": "Oven heat-up",
+      "type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 0.166667,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 7.71
+        }
+      ],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_start_solder",
+      "name": "Start soldering",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 1.05
+        }
+      ],
+      "guard_function": null,
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "id": "t_solder",
+      "name": "Reflow soldering",
+      "type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.2,
+        "b": 0.4,
+        "c": 0.8
+      },
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 1.05
+        }
+      ],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_idle_off",
+      "name": "Switch off oven after idle time",
+      "type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 1000000000.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 1.05
+        }
+      ],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_window_off",
+      "name": "Switch off oven outside soldering window",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 1.05
+        }
+      ],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_oven_stop",
+      "name": "Oven switch-off",
+      "type": "T",
+      "distribution": {
+        "type": "det",
+        "a": 0.001,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    },
+    {
+      "id": "t_start_insp",
+      "name": "Start inspection",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "id": "t_insp",
+      "name": "Inspection",
+      "type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.1,
+        "b": 0.2,
+        "c": 0.4
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "candidate_process_transition"
+    },
+    {
+      "id": "t_pass",
+      "name": "Pass inspection",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 94.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "candidate_quality_pass_transition"
+    },
+    {
+      "id": "t_to_rework",
+      "name": "Send boards to rework",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 5.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "candidate_completion_transition"
+    },
+    {
+      "id": "t_scrap",
+      "name": "Scrap defective boards",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [
+        {
+          "name": "Waste",
+          "impact_type": "fixed",
+          "impact_value": 1.0
+        }
+      ],
+      "guard_function": null,
+      "inferred_role": "candidate_quality_fail_transition"
+    },
+    {
+      "id": "t_start_rework",
+      "name": "Start manual rework",
+      "type": "I",
+      "distribution": {
+        "type": "weight",
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0
+      },
+      "impacted_dimensions": [],
+      "guard_function": null,
+      "inferred_role": "candidate_start_transition"
+    },
+    {
+      "id": "t_rework",
+      "name": "Manual rework",
+      "type": "T",
+      "distribution": {
+        "type": "triang",
+        "a": 0.2,
+        "b": 0.5,
+        "c": 1.0
+      },
+      "impacted_dimensions": [
+        {
+          "name": "Energy",
+          "impact_type": "rate",
+          "impact_value": 0.1
+        }
+      ],
+      "guard_function": null,
+      "inferred_role": "unknown"
+    }
+  ],
+  "arcs": [
+    {
+      "source": "p_shift_on",
+      "target": "t_shift_end",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_shift_end",
+      "target": "p_shift_off",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_shift_off",
+      "target": "t_shift_start",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_shift_start",
+      "target": "p_shift_on",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_win_a",
+      "target": "t_win_open1",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_win_open1",
+      "target": "p_win_b",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_win_b",
+      "target": "t_win_close1",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_win_close1",
+      "target": "p_win_c",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_win_c",
+      "target": "t_win_open2",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_win_open2",
+      "target": "p_win_d",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_win_d",
+      "target": "t_win_close2",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_win_close2",
+      "target": "p_win_e",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_win_e",
+      "target": "t_win_new_day",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_win_new_day",
+      "target": "p_win_a",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_arrival",
+      "target": "p_print_queue",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_shift_off",
+      "target": "t_arrival",
+      "type": "inhibitor",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_print_queue",
+      "target": "t_start_print",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_printer_free",
+      "target": "t_start_print",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_start_print",
+      "target": "p_printing",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_printing",
+      "target": "t_print",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_print",
+      "target": "p_pp_queue",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_print",
+      "target": "p_printer_free",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_pp_queue",
+      "target": "t_start_pp",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_pp_free",
+      "target": "t_start_pp",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_start_pp",
+      "target": "p_placing",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_placing",
+      "target": "t_pp",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_pp",
+      "target": "p_oven_queue",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_pp",
+      "target": "p_pp_free",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_oven_off",
+      "target": "t_wake",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_oven_queue",
+      "target": "t_wake",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_wake",
+      "target": "p_oven_queue",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_wake",
+      "target": "p_oven_heating",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_win_a",
+      "target": "t_wake",
+      "type": "inhibitor",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_win_c",
+      "target": "t_wake",
+      "type": "inhibitor",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_win_e",
+      "target": "t_wake",
+      "type": "inhibitor",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_oven_heating",
+      "target": "t_heat_up",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_heat_up",
+      "target": "p_oven_hot",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_oven_queue",
+      "target": "t_start_solder",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_oven_hot",
+      "target": "t_start_solder",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_start_solder",
+      "target": "p_soldering",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_soldering",
+      "target": "t_solder",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_solder",
+      "target": "p_insp_queue",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_solder",
+      "target": "p_oven_hot",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_oven_hot",
+      "target": "t_idle_off",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_idle_off",
+      "target": "p_oven_stopping",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_oven_hot",
+      "target": "t_window_off",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_window_off",
+      "target": "p_oven_stopping",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_oven_stopping",
+      "target": "t_oven_stop",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_oven_stop",
+      "target": "p_oven_off",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_win_b",
+      "target": "t_window_off",
+      "type": "inhibitor",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_win_d",
+      "target": "t_window_off",
+      "type": "inhibitor",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_oven_queue",
+      "target": "t_window_off",
+      "type": "inhibitor",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_insp_queue",
+      "target": "t_start_insp",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_inspector_free",
+      "target": "t_start_insp",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_start_insp",
+      "target": "p_inspecting",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_inspecting",
+      "target": "t_insp",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_insp",
+      "target": "p_insp_decision",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_insp",
+      "target": "p_inspector_free",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_insp_decision",
+      "target": "t_pass",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_pass",
+      "target": "p_completed",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_insp_decision",
+      "target": "t_to_rework",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_to_rework",
+      "target": "p_rework_queue",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_insp_decision",
+      "target": "t_scrap",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_scrap",
+      "target": "p_scrapped",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_rework_queue",
+      "target": "t_start_rework",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_rework_free",
+      "target": "t_start_rework",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_start_rework",
+      "target": "p_in_rework",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "p_in_rework",
+      "target": "t_rework",
+      "type": "input",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_rework",
+      "target": "p_insp_queue",
+      "type": "output",
+      "multiplicity": 1
+    },
+    {
+      "source": "t_rework",
+      "target": "p_rework_free",
+      "type": "output",
+      "multiplicity": 1
+    }
+  ],
+  "warnings": []
+}

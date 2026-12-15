@@ -1,0 +1,6 @@
+{"On demand, off after 15 min idle": [4.8, 0.8, null, null],
+ "One window, off after 15 min idle": [3.75, 0.1, null, null],
+ "One window, kept hot": [6.75, 0.22, null, null],
+ "On demand, kept hot": [6.75, 0.945, null, null],
+ "Two windows, off after 15 min idle": [3.05, 0.33, 3.45, 0.615],
+ "Two windows, kept hot": [5.55, 0.435, 5.75, 0.615]}

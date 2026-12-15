@@ -1,0 +1,18 @@
+{
+  "is_supported": true,
+  "status": "supported",
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "number_of_places": 28,
+    "number_of_transitions": 26,
+    "number_of_arcs": 70,
+    "number_of_timed_transitions": 16,
+    "number_of_immediate_transitions": 10,
+    "number_of_stochastic_parameters": 16,
+    "number_of_candidate_kpis": 21,
+    "number_of_candidate_decision_variables": 18,
+    "number_of_unknown_places": 17,
+    "number_of_unknown_transitions": 13
+  }
+}

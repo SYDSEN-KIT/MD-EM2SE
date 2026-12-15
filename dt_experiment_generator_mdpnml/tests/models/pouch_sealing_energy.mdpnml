@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="pouch_sealing_energy" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name><text>Pouch packaging line: heat-sealing station with idle standby, inspection, rework and scrap (time unit: minutes)</text></name>
+    <page id="page0">
+      <dimensions>
+        <dimension name="time"/>
+        <dimension name="Energy"/>
+        <dimension name="Film"/>
+        <dimension name="Waste"/>
+      </dimensions>
+      <place id="p_lot_queue">
+        <name><text>Lot queue at sealer</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p_ready" dimensionTracked="Energy">
+        <name><text>Sealer ready (hot, idle)</text></name>
+        <initialMarking><text>1</text></initialMarking>
+      </place>
+      <place id="p_standby" dimensionTracked="Energy">
+        <name><text>Sealer in standby</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p_warming">
+        <name><text>Sealer warming up</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p_in_sealing">
+        <name><text>Lot in sealing</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p_wait_insp">
+        <name><text>Sealed lot waiting for inspection</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p_inspector">
+        <name><text>Inspection worker available</text></name>
+        <initialMarking><text>1</text></initialMarking>
+      </place>
+      <place id="p_in_insp">
+        <name><text>Lot in quality inspection</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p_decision">
+        <name><text>Inspection decision point</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p_rework_queue">
+        <name><text>Defective lot rework queue</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p_in_rework">
+        <name><text>Lot in rework sealing</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p_completed">
+        <name><text>Completed lots</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <place id="p_scrapped">
+        <name><text>Scrapped lots</text></name>
+        <initialMarking><text>0</text></initialMarking>
+      </place>
+      <transition id="t_arrival" type="T">
+        <name><text>Lot release</text></name>
+        <distribution>
+          <type>expon</type>
+          <parameters>
+            <a>0</a>
+            <b>18</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_start_seal" type="I">
+        <name><text>Start sealing</text></name>
+        <weight>1.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.0416667</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_seal" type="T">
+        <name><text>Sealing operation</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.375</a>
+            <b>11</b>
+            <c>4</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.075</impactValue>
+          </impactedDimension>
+          <impactedDimension name="Film">
+            <impactType>fixed</impactType>
+            <impactValue>2.5</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_standby" type="T">
+        <name><text>Enter standby</text></name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>1e+09</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.0416667</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_wake_new" type="I">
+        <name><text>Wake sealer for new lot</text></name>
+        <weight>1.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.01</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_wake_rework" type="I">
+        <name><text>Wake sealer for rework</text></name>
+        <weight>1.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.01</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_warmup" type="T">
+        <name><text>Warm-up</text></name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>6</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.0666667</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_start_insp" type="I">
+        <name><text>Start quality inspection</text></name>
+        <weight>1.0</weight>
+      </transition>
+      <transition id="t_insp" type="T">
+        <name><text>Quality inspection</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.4</a>
+            <b>3</b>
+            <c>5</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.00333333</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_pass" type="I">
+        <name><text>Pass quality check</text></name>
+        <weight>90.0</weight>
+      </transition>
+      <transition id="t_rework" type="I">
+        <name><text>Send lot to rework</text></name>
+        <weight>8.5</weight>
+      </transition>
+      <transition id="t_scrap" type="I">
+        <name><text>Scrap defective lot</text></name>
+        <weight>1.5</weight>
+        <impactedDimensions>
+          <impactedDimension name="Waste">
+            <impactType>fixed</impactType>
+            <impactValue>127.5</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_start_rework" type="I">
+        <name><text>Start rework sealing</text></name>
+        <weight>1.0</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.0416667</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_rework_seal" type="T">
+        <name><text>Rework sealing operation</text></name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.333333</a>
+            <b>2</b>
+            <c>1.5</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.075</impactValue>
+          </impactedDimension>
+          <impactedDimension name="Film">
+            <impactType>fixed</impactType>
+            <impactValue>0.25</impactValue>
+          </impactedDimension>
+          <impactedDimension name="Waste">
+            <impactType>fixed</impactType>
+            <impactValue>0.25</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <arc id="a1" source="t_arrival" target="p_lot_queue" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a2" source="p_lot_queue" target="t_start_seal" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a3" source="p_ready" target="t_start_seal" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a4" source="t_start_seal" target="p_in_sealing" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a5" source="p_in_sealing" target="t_seal" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a6" source="t_seal" target="p_wait_insp" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a7" source="t_seal" target="p_ready" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a8" source="p_ready" target="t_standby" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a9" source="t_standby" target="p_standby" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a10" source="p_standby" target="t_wake_new" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a11" source="p_lot_queue" target="t_wake_new" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a12" source="t_wake_new" target="p_warming" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a13" source="t_wake_new" target="p_lot_queue" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a14" source="p_standby" target="t_wake_rework" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a15" source="p_rework_queue" target="t_wake_rework" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a16" source="t_wake_rework" target="p_warming" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a17" source="t_wake_rework" target="p_rework_queue" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a18" source="p_warming" target="t_warmup" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a19" source="t_warmup" target="p_ready" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a20" source="p_wait_insp" target="t_start_insp" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a21" source="p_inspector" target="t_start_insp" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a22" source="t_start_insp" target="p_in_insp" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a23" source="p_in_insp" target="t_insp" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a24" source="t_insp" target="p_decision" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a25" source="t_insp" target="p_inspector" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a26" source="p_decision" target="t_pass" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a27" source="t_pass" target="p_completed" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a28" source="p_decision" target="t_rework" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a29" source="t_rework" target="p_rework_queue" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a30" source="p_decision" target="t_scrap" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a31" source="t_scrap" target="p_scrapped" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a32" source="p_rework_queue" target="t_start_rework" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a33" source="p_ready" target="t_start_rework" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a34" source="t_start_rework" target="p_in_rework" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a35" source="p_in_rework" target="t_rework_seal" type="input">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a36" source="t_rework_seal" target="p_wait_insp" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+      <arc id="a37" source="t_rework_seal" target="p_ready" type="output">
+        <inscription><text>1</text></inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

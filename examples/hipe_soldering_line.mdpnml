@@ -1,0 +1,911 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="hipe_soldering_line" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>HIPE soldering line: screen printer, pick-and-place, soldering oven, inspection and rework</text>
+    </name>
+    <page id="page0">
+      <dimensions>
+        <dimension name="time" />
+        <dimension name="Energy" />
+        <dimension name="Waste" />
+      </dimensions>
+      <place id="p_shift_on">
+        <name>
+          <text>Shift active</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_shift_off">
+        <name>
+          <text>Shift over</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_win_a">
+        <name>
+          <text>Before first soldering window</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_win_b">
+        <name>
+          <text>First soldering window open</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_win_c">
+        <name>
+          <text>Between soldering windows</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_win_d">
+        <name>
+          <text>Second soldering window open</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_win_e">
+        <name>
+          <text>After soldering windows</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_print_queue">
+        <name>
+          <text>Job waiting for screen printing</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_printer_free">
+        <name>
+          <text>Screen printer free</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_printing">
+        <name>
+          <text>Job in screen printing</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_pp_queue">
+        <name>
+          <text>Job waiting for pick-and-place</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_pp_free">
+        <name>
+          <text>Pick-and-place unit free</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_placing">
+        <name>
+          <text>Job in pick-and-place</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_oven_queue">
+        <name>
+          <text>Boards waiting for soldering</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_oven_off" dimensionTracked="Energy">
+        <name>
+          <text>Soldering oven switched off</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_oven_heating">
+        <name>
+          <text>Soldering oven heating up</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_oven_hot" dimensionTracked="Energy">
+        <name>
+          <text>Soldering oven hot and idle</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_oven_stopping">
+        <name>
+          <text>Soldering oven switching off</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_soldering">
+        <name>
+          <text>Boards in soldering oven</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_insp_queue">
+        <name>
+          <text>Boards waiting for inspection</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_inspector_free">
+        <name>
+          <text>Inspection worker available</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_inspecting">
+        <name>
+          <text>Boards in inspection</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_insp_decision">
+        <name>
+          <text>Inspection decision point</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_rework_queue">
+        <name>
+          <text>Boards waiting for rework</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_rework_free">
+        <name>
+          <text>Rework station free</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p_in_rework">
+        <name>
+          <text>Boards in manual rework</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_completed">
+        <name>
+          <text>Completed jobs</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <place id="p_scrapped">
+        <name>
+          <text>Scrapped jobs</text>
+        </name>
+        <initialMarking>
+          <text>0</text>
+        </initialMarking>
+      </place>
+      <transition id="t_shift_end" type="T">
+        <name>
+          <text>Shift ends</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>9</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.54</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_shift_start" type="T">
+        <name>
+          <text>Shift starts</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>15</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_win_open1" type="T">
+        <name>
+          <text>Open first soldering window</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>0.001</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_win_close1" type="T">
+        <name>
+          <text>Close first soldering window</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>11</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_win_open2" type="T">
+        <name>
+          <text>Open second soldering window</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>0.001</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_win_close2" type="T">
+        <name>
+          <text>Close second soldering window</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>0.001</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_win_new_day" type="T">
+        <name>
+          <text>Start next soldering day</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>12.997</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_arrival" type="T">
+        <name>
+          <text>Job arrival</text>
+        </name>
+        <distribution>
+          <type>expon</type>
+          <parameters>
+            <a>0</a>
+            <b>4.5</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_start_print" type="I">
+        <name>
+          <text>Start screen printing</text>
+        </name>
+        <weight>1</weight>
+      </transition>
+      <transition id="t_print" type="T">
+        <name>
+          <text>Screen printing</text>
+        </name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.1</a>
+            <b>0.4</b>
+            <c>0.8</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_start_pp" type="I">
+        <name>
+          <text>Start pick-and-place</text>
+        </name>
+        <weight>1</weight>
+      </transition>
+      <transition id="t_pp" type="T">
+        <name>
+          <text>Pick-and-place</text>
+        </name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.5</a>
+            <b>1</b>
+            <c>2</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_wake" type="I">
+        <name>
+          <text>Heat oven for waiting boards</text>
+        </name>
+        <weight>1</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_heat_up" type="T">
+        <name>
+          <text>Oven heat-up</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>0.166667</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>7.71</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_start_solder" type="I">
+        <name>
+          <text>Start soldering</text>
+        </name>
+        <weight>1</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>1.05</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_solder" type="T">
+        <name>
+          <text>Reflow soldering</text>
+        </name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.2</a>
+            <b>0.4</b>
+            <c>0.8</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>1.05</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_idle_off" type="T">
+        <name>
+          <text>Switch off oven after idle time</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>1e+09</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>1.05</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_window_off" type="I">
+        <name>
+          <text>Switch off oven outside soldering window</text>
+        </name>
+        <weight>1</weight>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>1.05</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_oven_stop" type="T">
+        <name>
+          <text>Oven switch-off</text>
+        </name>
+        <distribution>
+          <type>det</type>
+          <parameters>
+            <a>0.001</a>
+            <b>0</b>
+            <c>0</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_start_insp" type="I">
+        <name>
+          <text>Start inspection</text>
+        </name>
+        <weight>1</weight>
+      </transition>
+      <transition id="t_insp" type="T">
+        <name>
+          <text>Inspection</text>
+        </name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.1</a>
+            <b>0.2</b>
+            <c>0.4</c>
+          </parameters>
+        </distribution>
+      </transition>
+      <transition id="t_pass" type="I">
+        <name>
+          <text>Pass inspection</text>
+        </name>
+        <weight>94</weight>
+      </transition>
+      <transition id="t_to_rework" type="I">
+        <name>
+          <text>Send boards to rework</text>
+        </name>
+        <weight>5</weight>
+      </transition>
+      <transition id="t_scrap" type="I">
+        <name>
+          <text>Scrap defective boards</text>
+        </name>
+        <weight>1</weight>
+        <impactedDimensions>
+          <impactedDimension name="Waste">
+            <impactType>fixed</impactType>
+            <impactValue>1</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <transition id="t_start_rework" type="I">
+        <name>
+          <text>Start manual rework</text>
+        </name>
+        <weight>1</weight>
+      </transition>
+      <transition id="t_rework" type="T">
+        <name>
+          <text>Manual rework</text>
+        </name>
+        <distribution>
+          <type>triang</type>
+          <parameters>
+            <a>0.2</a>
+            <b>0.5</b>
+            <c>1</c>
+          </parameters>
+        </distribution>
+        <impactedDimensions>
+          <impactedDimension name="Energy">
+            <impactType>rate</impactType>
+            <impactValue>0.1</impactValue>
+          </impactedDimension>
+        </impactedDimensions>
+      </transition>
+      <arc id="a1" source="p_shift_on" target="t_shift_end" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="t_shift_end" target="p_shift_off" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="p_shift_off" target="t_shift_start" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="t_shift_start" target="p_shift_on" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="p_win_a" target="t_win_open1" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="t_win_open1" target="p_win_b" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a7" source="p_win_b" target="t_win_close1" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a8" source="t_win_close1" target="p_win_c" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a9" source="p_win_c" target="t_win_open2" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a10" source="t_win_open2" target="p_win_d" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a11" source="p_win_d" target="t_win_close2" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a12" source="t_win_close2" target="p_win_e" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a13" source="p_win_e" target="t_win_new_day" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a14" source="t_win_new_day" target="p_win_a" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a15" source="t_arrival" target="p_print_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a16" source="p_shift_off" target="t_arrival" type="inhibitor">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a17" source="p_print_queue" target="t_start_print" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a18" source="p_printer_free" target="t_start_print" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a19" source="t_start_print" target="p_printing" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a20" source="p_printing" target="t_print" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a21" source="t_print" target="p_pp_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a22" source="t_print" target="p_printer_free" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a23" source="p_pp_queue" target="t_start_pp" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a24" source="p_pp_free" target="t_start_pp" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a25" source="t_start_pp" target="p_placing" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a26" source="p_placing" target="t_pp" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a27" source="t_pp" target="p_oven_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a28" source="t_pp" target="p_pp_free" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a29" source="p_oven_off" target="t_wake" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a30" source="p_oven_queue" target="t_wake" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a31" source="t_wake" target="p_oven_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a32" source="t_wake" target="p_oven_heating" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a33" source="p_win_a" target="t_wake" type="inhibitor">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a34" source="p_win_c" target="t_wake" type="inhibitor">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a35" source="p_win_e" target="t_wake" type="inhibitor">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a36" source="p_oven_heating" target="t_heat_up" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a37" source="t_heat_up" target="p_oven_hot" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a38" source="p_oven_queue" target="t_start_solder" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a39" source="p_oven_hot" target="t_start_solder" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a40" source="t_start_solder" target="p_soldering" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a41" source="p_soldering" target="t_solder" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a42" source="t_solder" target="p_insp_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a43" source="t_solder" target="p_oven_hot" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a44" source="p_oven_hot" target="t_idle_off" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a45" source="t_idle_off" target="p_oven_stopping" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a46" source="p_oven_hot" target="t_window_off" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a47" source="t_window_off" target="p_oven_stopping" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a48" source="p_oven_stopping" target="t_oven_stop" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a49" source="t_oven_stop" target="p_oven_off" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a50" source="p_win_b" target="t_window_off" type="inhibitor">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a51" source="p_win_d" target="t_window_off" type="inhibitor">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a52" source="p_oven_queue" target="t_window_off" type="inhibitor">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a53" source="p_insp_queue" target="t_start_insp" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a54" source="p_inspector_free" target="t_start_insp" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a55" source="t_start_insp" target="p_inspecting" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a56" source="p_inspecting" target="t_insp" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a57" source="t_insp" target="p_insp_decision" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a58" source="t_insp" target="p_inspector_free" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a59" source="p_insp_decision" target="t_pass" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a60" source="t_pass" target="p_completed" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a61" source="p_insp_decision" target="t_to_rework" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a62" source="t_to_rework" target="p_rework_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a63" source="p_insp_decision" target="t_scrap" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a64" source="t_scrap" target="p_scrapped" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a65" source="p_rework_queue" target="t_start_rework" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a66" source="p_rework_free" target="t_start_rework" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a67" source="t_start_rework" target="p_in_rework" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a68" source="p_in_rework" target="t_rework" type="input">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a69" source="t_rework" target="p_insp_queue" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a70" source="t_rework" target="p_rework_free" type="output">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>
